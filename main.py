@@ -55,10 +55,12 @@ while running:
     if keys[pygame.K_RIGHT]:
         dx = PLAYER_SPEED
 
-    if keys[pygame.K_SPACE]:
+    jump_pressed = keys[pygame.K_SPACE]
+    if jump_pressed and not jumped_pressed_last_frame:
         if jumps_left > 0:
             player_vel_y = JUMP_STRENGTH
             jumps_left -= 1
+    jumped_pressed_last_frame = jump_pressed
 
     # Apply horizontal movement
     player.x += dx
